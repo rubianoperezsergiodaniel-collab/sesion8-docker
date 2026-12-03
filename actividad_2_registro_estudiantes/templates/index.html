@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Estudiantes</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 30px; }
+    .contenedor { max-width: 900px; margin: auto; }
+    h1 { color: #1f3b73; }
+    .tarjeta { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px;
+               box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+    input { padding: 8px; margin: 5px 5px 5px 0; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 8px 16px; background: #1f3b73; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    a { color: #1f3b73; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+    th { background: #1f3b73; color: #fff; }
+    .ok { background: #d4edda; color: #155724; padding: 10px; border-radius: 4px; }
+    .error { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<div class="contenedor">
+  <h1>Sistema de Registro de Estudiantes</h1>
+  <p>Aplicación web: Python + Flask &nbsp;|&nbsp; Base de datos: PostgreSQL &nbsp;|&nbsp; Ejecutado con Docker Compose</p>
+
+  {% if mensaje %}<p class="ok">{{ mensaje }}</p>{% endif %}
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  <div class="tarjeta">
+    <h2>Registrar estudiante</h2>
+    <form method="post" action="/registrar">
+      <input name="nombres" placeholder="Nombres" required>
+      <input name="apellidos" placeholder="Apellidos" required>
+      <input name="documento" placeholder="Número de documento" required>
+      <button type="submit">Registrar</button>
+    </form>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Consultar estudiantes</h2>
+    <form method="get" action="/">
+      <input name="buscar" value="{{ buscar }}" placeholder="Documento, nombre o apellido">
+      <button type="submit">Buscar</button>
+      <a href="/">Ver todos</a>
+    </form>
+    <br>
+    <table>
+      <tr><th>ID</th><th>Nombres</th><th>Apellidos</th><th>Documento</th><th>Fecha de registro</th></tr>
+      {% for e in estudiantes %}
+      <tr>
+        <td>{{ e[0] }}</td><td>{{ e[1] }}</td><td>{{ e[2] }}</td><td>{{ e[3] }}</td>
+        <td>{{ e[4].strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No hay estudiantes registrados.</td></tr>
+      {% endfor %}
+    </table>
+    <p>Total: {{ estudiantes|length }}</p>
+  </div>
+</div>
+</body>
+</html>

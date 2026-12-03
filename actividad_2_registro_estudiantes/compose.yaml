@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16
+    container_name: registro_db
+    environment:
+      POSTGRES_DB: registro
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    volumes:
+      - datos_postgres:/var/lib/postgresql/data
+    networks:
+      - red_registro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d registro"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: registro_web
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: registro
+      DB_USER: admin
+      DB_PASSWORD: admin123
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - red_registro
+
+networks:
+  red_registro:
+    driver: bridge
+
+volumes:
+  datos_postgres:
